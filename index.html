@@ -22,6 +22,11 @@
   #mini{position:fixed;right:12px;bottom:12px;padding:6px}
   #mini canvas{display:block;width:210px;height:126px;image-rendering:pixelated}
   #mini .walls{display:flex;justify-content:space-around;font-size:10px;color:var(--dim);letter-spacing:.1em;margin-top:3px}
+  #hint{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);max-width:calc(100% - 200px);min-width:170px;text-align:center;padding:9px 14px;border-radius:12px;background:rgba(20,22,60,.92);border:1px solid #7cf4ff;box-shadow:0 0 18px rgba(124,244,255,.35);font-size:15px;font-weight:700;line-height:1.3;pointer-events:none;z-index:3;animation:hp 1.4s ease-in-out infinite}
+  #hint small{display:block;font-weight:500;font-size:12px;color:var(--dim);margin-top:2px}
+  @keyframes hp{50%{box-shadow:0 0 28px rgba(124,244,255,.75)}}
+  body.touch #hint{top:calc(100px + env(safe-area-inset-top));font-size:14px}
+  @media (orientation:landscape){body.touch #hint{top:calc(54px + env(safe-area-inset-top))}}
   #toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 0 18px var(--acc),0 0 40px #b26bff;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
   #toast.show{opacity:1;transform:translate(-50%,-60%)}
   .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,7,18,.72);z-index:5}
@@ -61,7 +66,7 @@
     .val{font-size:17px;margin-bottom:4px}.pc{width:70px;height:46px}
   }
   /* ---------- phone / tablet (touch) layout ---------- */
-  body.touch{--ctrl:calc(168px + env(safe-area-inset-bottom))}
+  body.touch{--ctrl:calc(104px + env(safe-area-inset-bottom))}
   body.touch canvas#c{height:calc(100% - var(--ctrl))}
   body.touch .keys:not(.touchhelp){display:none}
   body.touch .touchhelp{display:grid}
@@ -74,28 +79,29 @@
   body.touch .val{font-size:15px;margin-bottom:3px}
   body.touch .val.sm{font-size:13px}
   body.touch .pc{width:60px;height:39px;margin-bottom:3px}
+  body.touch #holdBox{border-radius:8px;background:rgba(124,244,255,.08);outline:1px solid var(--line);padding:3px 0 1px;margin-bottom:4px;cursor:pointer}
+  body.touch #holdBox .pc{margin-bottom:0}
+  body.touch #holdBox .lbl{text-align:center;margin:0}
   body.touch #n2{display:none}
   body.touch #topbtns{top:calc(8px + env(safe-area-inset-top));gap:4px}
   body.touch #topbtns button{padding:0;width:36px;height:36px;font-size:16px}
   body.touch #topbtns .txt{display:none}
   body.touch #toast{font-size:30px}
-  body.touch #mini{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);padding:3px;z-index:4}
-  body.touch #mini canvas{width:min(108px,calc(100vw - 292px));height:auto;aspect-ratio:5/3}
+  body.touch #mini{top:auto;bottom:calc(var(--ctrl) + 8px);left:50%;right:auto;transform:translateX(-50%);padding:3px;z-index:4;opacity:.92}
+  body.touch #mini canvas{width:132px;height:auto;aspect-ratio:5/3}
   body.touch #mini .walls{display:none}
-  body.touch #touch{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--ctrl);padding:10px 12px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:flex-end;background:linear-gradient(180deg,rgba(8,9,22,.88),rgba(8,9,22,.98));border-top:1px solid var(--line);z-index:3}
-  #touch .grp{display:grid;grid-template-columns:repeat(2,62px);gap:8px}
-  #touch button{height:66px;border-radius:16px;border:1px solid var(--line);background:rgba(40,46,104,.88);color:var(--txt);font-size:26px;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .06s}
-  #touch button.wide{grid-column:span 2;height:50px;font-size:22px}
+  body.touch #touch{display:flex;position:fixed;left:0;right:0;bottom:0;height:var(--ctrl);padding:10px 14px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(8,9,22,.88),rgba(8,9,22,.98));border-top:1px solid var(--line);z-index:3}
+  #touch .grp{display:flex;gap:10px}
+  #touch button{width:min(76px,calc((100vw - 64px) / 4));height:76px;border-radius:20px;border:1px solid var(--line);background:rgba(40,46,104,.9);color:var(--txt);font-size:30px;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .06s}
+  #touch button[data-a=rot]{background:rgba(70,60,150,.95)}
+  #touch button[data-a=drop]{background:rgba(30,80,120,.95)}
   #touch button.press{background:rgba(124,244,255,.45);transform:scale(.94)}
-  #touch button small{display:block;font-size:9px;color:var(--dim);margin-top:-2px}
   @media (orientation:landscape){
     body.touch{--ctrl:0px}
-    body.touch #touch{height:auto;background:none;border:0;pointer-events:none;padding:0 calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
-    body.touch #touch .grp{pointer-events:auto;grid-template-columns:repeat(2,58px)}
-    body.touch #touch button{height:58px;background:rgba(40,46,104,.6)}
-    body.touch #touch button.wide{height:44px}
-    body.touch #mini{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;bottom:calc(150px + env(safe-area-inset-bottom))}
-    body.touch #mini canvas{width:100px}
+    body.touch #touch{height:auto;background:none;border:0;pointer-events:none;padding:0 calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    body.touch #touch .grp{pointer-events:auto}
+    body.touch #touch button{width:70px;height:70px;background:rgba(40,46,104,.62)}
+    body.touch #mini{bottom:calc(10px + env(safe-area-inset-bottom))}
     body.touch .card{max-width:640px}
     body.touch .card h1{font-size:24px}
     body.touch .card p{margin:4px 0}
@@ -108,11 +114,10 @@
 <canvas id="c"></canvas>
 
 <div id="left" class="panel">
-  <div class="lbl">Запас (C)</div><canvas id="hold" class="pc" width="86" height="56"></canvas>
+  <div id="holdBox"><div class="lbl">Запас (C)</div><canvas id="hold" class="pc" width="86" height="56"></canvas></div>
   <div class="lbl">Очки</div><div class="val" id="score">0</div>
   <div class="lbl">Линии</div><div class="val sm" id="lines">0</div>
   <div class="lbl">Уровень</div><div class="val sm" id="level">1</div>
-  <div class="lbl">Кольца</div><div class="val sm" id="rings">0</div>
 </div>
 <div id="right" class="panel">
   <div class="lbl">Дальше</div>
@@ -132,23 +137,18 @@
   <div class="walls"><span>ЛЕВАЯ</span><span>ПЕРЕДНЯЯ</span><span>ПРАВАЯ</span></div>
 </div>
 <div id="toast"></div>
+<div id="hint" class="hidden"></div>
 
 <div id="touch">
-  <div class="grp">
-    <button data-a="soft" class="wide">▼</button>
-    <button data-a="left">◀</button><button data-a="right">▶</button>
-  </div>
-  <div class="grp">
-    <button data-a="hold">⇄<small>запас</small></button><button data-a="drop">⤓<small>бросок</small></button>
-    <button data-a="rotccw">⟲</button><button data-a="rot">⟳</button>
-  </div>
+  <div class="grp"><button data-a="left" aria-label="Влево">◀</button><button data-a="right" aria-label="Вправо">▶</button></div>
+  <div class="grp"><button data-a="rot" aria-label="Повернуть">⟳</button><button data-a="drop" aria-label="Бросить вниз">⤓</button></div>
 </div>
 
 <div id="start" class="overlay"><div class="card">
   <h1>Мультитетрис</h1>
   <p>Ты стоишь в центре комнаты. Вокруг три стены — левая, передняя и правая. Это одно поле, загнутое буквой «П»: фигуры свободно переезжают через углы.</p>
-  <p>Каждая стена сжигает свои ряды отдельно. Собери один и тот же ряд на всех трёх стенах сразу — получишь <b style="color:#7cf4ff">КОЛЬЦО</b> и большой бонус.</p>
-  <p>Если хоть на одной стене кубики дойдут до самого верха — игра окончена.</p>
+  <p>Линия исчезает, только когда ты заполнишь её <b style="color:#7cf4ff">целиком по всем трём стенам</b> — все 30 клеток ряда. Одна стена или две — ряд не сгорает.</p>
+  <p>Если на любой стене кубики дойдут до самого верха — игра окончена.</p>
   <div class="keys">
     <b>← →</b><span>двигать вдоль стен</span>
     <b>↑ / X</b><span>повернуть по часовой</span>
@@ -162,12 +162,11 @@
     <b>P / Esc</b><span>пауза и меню (там же «Начать заново»)</span>
   </div>
   <div class="keys touchhelp">
-    <b>Свайп ← →</b><span>двигать вдоль стен</span>
-    <b>Тап</b><span>повернуть (тап слева — в другую сторону)</span>
+    <b>◀ ▶</b><span>двигать (или тянуть пальцем по экрану)</span>
+    <b>⟳ / тап</b><span>повернуть</span>
+    <b>⤓</b><span>бросить вниз</span>
     <b>Тянуть ↓</b><span>ускорить падение</span>
-    <b>Смахнуть ↓</b><span>бросить вниз</span>
-    <b>Смахнуть ↑</b><span>убрать в запас</span>
-    <b>Кнопки</b><span>всё то же самое внизу экрана</span>
+    <b>Тап по «Запас»</b><span>убрать фигуру в запас</span>
   </div>
   <div class="lbl" style="margin-top:6px">Стены</div>
   <div class="themes">
@@ -363,7 +362,7 @@ function buzz(p) { if (isTouch && SND.sfxOn && navigator.vibrate && navigator.us
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // ---------- state ----------
-let grid, cur, queue, bag, hold, canHold, score, lines, level, rings;
+let grid, cur, queue, bag, hold, canHold, score, lines, level;
 let fallAcc, lockT, resets, lastX, running = false, paused = false, over = false;
 let follow = true;
 const flashes = [];
@@ -402,7 +401,7 @@ function newPiece() { queue.push(nextFromBag()); spawn(queue.shift()); canHold =
 function reset() {
   grid = Array.from({ length: H }, () => new Array(N).fill(0));
   bag = []; queue = [nextFromBag(), nextFromBag(), nextFromBag()];
-  hold = null; canHold = true; score = 0; lines = 0; level = 1; rings = 0;
+  hold = null; canHold = true; score = 0; lines = 0; level = 1;
   lastX = WW + HALF - 2; over = false; paused = false; flashes.length = 0;
   newPiece(); updateHud();
 }
@@ -453,48 +452,29 @@ function lock() {
 }
 
 function clearLines() {
+  // a row burns only when ALL cells across the three walls are filled
   const full = [];
-  let total = 0, pts = 0;
-  for (let k = 0; k < NW; k++) {
-    const f = [];
-    for (let y = 0; y < H; y++) {
-      let ok = true;
-      for (let s = k * WW; s < (k + 1) * WW; s++) if (!grid[y][s]) { ok = false; break; }
-      if (ok) f.push(y);
-    }
-    full.push(f);
-  }
-  const ringRows = full[0].filter(y => full[1].includes(y) && full[2].includes(y));
-  for (let k = 0; k < NW; k++) {
-    const f = full[k]; if (!f.length) continue;
-    for (const y of f) for (let s = k * WW; s < (k + 1) * WW; s++) flashes.push({ s, y, t: 0 });
-    for (let s = k * WW; s < (k + 1) * WW; s++) {
-      const keep = [];
-      for (let y = 0; y < H; y++) if (!f.includes(y)) keep.push(grid[y][s]);
-      for (let y = 0; y < H; y++) grid[y][s] = y < keep.length ? keep[y] : 0;
-    }
-    total += f.length;
-    pts += [0, 100, 300, 500, 800][Math.min(4, f.length)] * level;
-  }
-  if (ringRows.length) { rings += ringRows.length; pts += 1500 * ringRows.length * level; toast(ringRows.length > 1 ? `КОЛЬЦО ×${ringRows.length}!` : 'КОЛЬЦО!'); }
-  else if (full.some(f => f.length >= 4)) toast('ТЕТРИС!');
-  else if (full.filter(f => f.length).length >= 2) toast('ДВЕ СТЕНЫ!');
-  if (total) {
-    const oldLevel = level;
-    lines += total; score += pts; level = 1 + Math.floor(lines / 10); updateHud();
-    if (ringRows.length) { SND.play('ring'); buzz([40, 30, 90]); }
-    else if (full.some(f => f.length >= 4)) { SND.play('tetris'); buzz(60); }
-    else { SND.play('clear', Math.max(...full.map(f => f.length))); buzz(30); }
-    if (level > oldLevel) { setTimeout(() => SND.play('level'), 350); SND.setTempo(level); }
-  }
+  for (let y = 0; y < H; y++) if (grid[y].every(Boolean)) full.push(y);
+  if (!full.length) return;
+  for (const y of full) for (let s = 0; s < N; s++) flashes.push({ s, y, t: 0 });
+  grid = grid.filter((_, y) => !full.includes(y));
+  while (grid.length < H) grid.push(new Array(N).fill(0));
+  const n = full.length;
+  score += [0, 300, 800, 1500, 3000][Math.min(4, n)] * level;
+  const oldLevel = level;
+  lines += n; level = 1 + Math.floor(lines / 5); updateHud();
+  toast(n >= 4 ? 'ТЕТРИС!' : n === 1 ? 'ЛИНИЯ!' : n + ' ЛИНИИ!');
+  if (n >= 4) { SND.play('tetris'); buzz(60); }
+  else { SND.play('clear', n); buzz(30); }
+  if (level > oldLevel) { setTimeout(() => SND.play('level'), 350); SND.setTempo(level); }
 }
 
 function gameOver(why) {
   over = true; running = false; cur = null; paused = false;
   SND.setPlaying(false); SND.play('over'); buzz(250);
-  $('pauseMenu').classList.add('hidden');
+  $('pauseMenu').classList.add('hidden'); TUT.hide();
   $('overWhy').textContent = why || 'Новой фигуре некуда встать.';
-  $('overTxt').innerHTML = `Очки: <b>${score}</b> · Линии: ${lines} · Кольца: ${rings}`;
+  $('overTxt').innerHTML = `Очки: <b>${score}</b> · Линии: ${lines}`;
   $('nameForm').classList.toggle('hidden', !qualifies(score));
   $('overLB').innerHTML = lbHTML(-1);
   $('over').classList.remove('hidden');
@@ -502,7 +482,7 @@ function gameOver(why) {
 }
 
 // ---------- leaderboard (top 10, stored on this device) ----------
-const LB_KEY = 'multitetris-scores';
+const LB_KEY = 'multitetris-scores-v2';
 function loadLB() { try { const a = JSON.parse(localStorage.getItem(LB_KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function qualifies(s) { const a = loadLB(); return s > 0 && (a.length < 10 || s > a[a.length - 1].score); }
 function lastName() { try { return localStorage.getItem('multitetris-name') || 'Игрок'; } catch (e) { return 'Игрок'; } }
@@ -517,15 +497,15 @@ function lbHTML(hl) {
   if (!a.length) return '<p class="lbempty">Пока пусто — сыграйте первую партию!</p>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const d = t => { const x = new Date(t); return String(x.getDate()).padStart(2, '0') + '.' + String(x.getMonth() + 1).padStart(2, '0'); };
-  return '<table class="lb"><tr><th>#</th><th>Имя</th><th>Очки</th><th>Линии</th><th>Кольца</th><th>Дата</th></tr>' +
-    a.map((r, i) => `<tr${i === hl ? ' class="me"' : ''}><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${r.lines}</td><td>${r.rings}</td><td>${d(r.date)}</td></tr>`).join('') +
+  return '<table class="lb"><tr><th>#</th><th>Имя</th><th>Очки</th><th>Линии</th><th>Дата</th></tr>' +
+    a.map((r, i) => `<tr${i === hl ? ' class="me"' : ''}><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${r.lines}</td><td>${d(r.date)}</td></tr>`).join('') +
     '</table>';
 }
 function saveScore() {
   if ($('nameForm').classList.contains('hidden')) return;
   const name = ($('nameIn').value.trim() || 'Игрок').slice(0, 16);
   try { localStorage.setItem('multitetris-name', name); } catch (e) {}
-  const pos = addLB({ name, score, lines, rings, theme: themeId, date: Date.now() });
+  const pos = addLB({ name, score, lines, theme: themeId, date: Date.now() });
   $('nameForm').classList.add('hidden'); $('nameIn').blur();
   $('overLB').innerHTML = lbHTML(pos);
   if (pos === 0) toast('НОВЫЙ РЕКОРД!');
@@ -534,7 +514,7 @@ function showRecords() { $('recLB').innerHTML = lbHTML(-1); $('records').classLi
 
 // ---------- HUD ----------
 const $ = id => document.getElementById(id);
-function updateHud() { $('score').textContent = score; $('lines').textContent = lines; $('level').textContent = level; $('rings').textContent = rings; }
+function updateHud() { $('score').textContent = score; $('lines').textContent = lines; $('level').textContent = level; }
 let toastTimer;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1100); }
 const hex = c => '#' + c.toString(16).padStart(6, '0');
@@ -859,6 +839,41 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 
+// ---------- first-run tutorial (interactive hints) ----------
+const TUT = (() => {
+  let step = -1, cnt = 0, timer = 0, done = false;
+  try { done = localStorage.getItem('multitetris-tut') === '1'; } catch (e) {}
+  const K = () => isTouch;
+  const steps = [
+    () => ['Двигай фигуру', K() ? 'кнопки ◀ ▶ или тяни пальцем' : 'стрелки ← →'],
+    () => ['Поверни фигуру', K() ? 'кнопка ⟳ или тап по экрану' : 'стрелка ↑'],
+    () => ['Брось фигуру вниз', K() ? 'кнопка ⤓' : 'пробел'],
+    () => ['ЦЕЛЬ: заполни ряд по ВСЕМ трём стенам', 'сплошная линия на левой, передней и правой — и она исчезнет'],
+  ];
+  const need = [3, 1, 1, 0];
+  function show() {
+    const el = $('hint');
+    if (step < 0 || step >= steps.length) { el.classList.add('hidden'); return; }
+    const [a, b] = steps[step]();
+    el.innerHTML = a + '<small>' + b + '</small>'; el.classList.remove('hidden');
+  }
+  function finish() { step = -1; done = true; show(); try { localStorage.setItem('multitetris-tut', '1'); } catch (e) {} }
+  return {
+    begin() { clearTimeout(timer); if (done) { step = -1; show(); return; } step = 0; cnt = 0; show(); },
+    on(kind) {
+      if (step < 0 || step > 2) return;
+      if (kind !== ['move', 'rot', 'drop'][step]) return;
+      if (++cnt >= need[step]) {
+        step++; cnt = 0; show();
+        if (step === 3) timer = setTimeout(finish, 9000);
+      }
+    },
+    hide() { clearTimeout(timer); $('hint').classList.add('hidden'); },
+    resume() { if (step >= 0) show(); },
+    skip() { if (step >= 0) finish(); },
+  };
+})();
+
 // ---------- input ----------
 function act(a) {
   if (a === 'cam') { follow = !follow; $('bCam').innerHTML = follow ? '🎥<span class="txt"> Следить</span>' : '🛰️<span class="txt"> Обзор</span>'; SND.play('click'); return; }
@@ -868,17 +883,17 @@ function act(a) {
   if (a === 'pause') {
     if (running) {
       paused = !paused; $('bPause').textContent = paused ? '▶' : '⏸'; SND.setPlaying(!paused); SND.play('click');
-      $('pauseMenu').classList.toggle('hidden', !paused); if (!paused) $('records').classList.add('hidden');
+      $('pauseMenu').classList.toggle('hidden', !paused); paused ? $('hint').classList.add('hidden') : TUT.resume(); if (!paused) $('records').classList.add('hidden');
     }
     return;
   }
   if (!running || paused || !cur) return;
-  if (a === 'left') { if (tryMove(-1, 0)) SND.play('move'); }
-  else if (a === 'right') { if (tryMove(1, 0)) SND.play('move'); }
-  else if (a === 'rot') { if (tryRotate(1)) SND.play('rotate'); }
+  if (a === 'left') { if (tryMove(-1, 0)) { SND.play('move'); TUT.on('move'); } }
+  else if (a === 'right') { if (tryMove(1, 0)) { SND.play('move'); TUT.on('move'); } }
+  else if (a === 'rot') { if (tryRotate(1)) { SND.play('rotate'); TUT.on('rot'); } }
   else if (a === 'rotccw') { if (tryRotate(-1)) SND.play('rotate'); }
   else if (a === 'soft') softDrop();
-  else if (a === 'drop') hardDrop();
+  else if (a === 'drop') { hardDrop(); TUT.on('drop'); }
   else if (a === 'hold') doHold();
 }
 const keymap = {
@@ -912,7 +927,6 @@ document.querySelectorAll('#touch button').forEach(b => {
     try { b.setPointerCapture(e.pointerId); } catch (er) {}
     b.classList.add('press'); act(a); buzz(6);
     if (a === 'left' || a === 'right') t1 = setTimeout(() => { t2 = setInterval(() => act(a), 55); }, 170);
-    if (a === 'soft') t2 = setInterval(() => act(a), 45);
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, stop));
   b.addEventListener('contextmenu', e => e.preventDefault());
@@ -939,13 +953,14 @@ const endGesture = e => {
   if (e.type === 'pointerup') {
     if (dt < 320 && dy > 55 && vertical) act('drop');
     else if (dt < 320 && dy < -55 && vertical) act('hold');
-    else if (!gs.moved && dt < 300 && Math.hypot(dx, dy) < 14) act(e.clientX < canvas.clientWidth / 3 ? 'rotccw' : 'rot');
+    else if (!gs.moved && dt < 300 && Math.hypot(dx, dy) < 14) act('rot');
   }
   gs = null;
 };
 canvas.addEventListener('pointerup', endGesture);
 canvas.addEventListener('pointercancel', endGesture);
 document.addEventListener('visibilitychange', () => { if (document.hidden && running && !paused) act('pause'); });
+$('holdBox').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); SND.init(); act('hold'); buzz(6); });
 $('bCam').onclick = e => { act('cam'); e.currentTarget.blur(); };
 $('bPause').onclick = e => { act('pause'); e.currentTarget.blur(); };
 $('bTheme').onclick = e => { SND.init(); act('theme'); e.currentTarget.blur(); };
@@ -961,7 +976,7 @@ function start() {
   ['start', 'over', 'pauseMenu', 'records'].forEach(id => $(id).classList.add('hidden'));
   SND.init();
   if (isTouch && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-  reset(); running = true; $('bPause').textContent = '⏸';
+  reset(); running = true; $('bPause').textContent = '⏸'; TUT.begin();
   SND.setTempo(1); SND.setPlaying(true);
 }
 $('bStart').onclick = start; $('bAgain').onclick = start;
@@ -973,7 +988,7 @@ $('nameForm').addEventListener('submit', e => { e.preventDefault(); saveScore();
 
 // idle preview before start
 grid = Array.from({ length: H }, () => new Array(N).fill(0));
-queue = []; hold = null; canHold = true; score = lines = rings = 0; level = 1;
+queue = []; hold = null; canHold = true; score = lines = 0; level = 1;
 window.__t3 = { get grid() { return grid; }, get cur() { return cur; }, act, start };
 })();
 </script>
