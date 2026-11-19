@@ -989,7 +989,13 @@ $('nameForm').addEventListener('submit', e => { e.preventDefault(); saveScore();
 // idle preview before start
 grid = Array.from({ length: H }, () => new Array(N).fill(0));
 queue = []; hold = null; canHold = true; score = lines = 0; level = 1;
-window.__t3 = { get grid() { return grid; }, get cur() { return cur; }, act, start };
+// Android «назад»: закрыть рекорды / поставить на паузу; false — можно выходить
+const back = () => {
+  if (!$('records').classList.contains('hidden')) { $('records').classList.add('hidden'); return true; }
+  if (running && !paused) { act('pause'); return true; }
+  return false;
+};
+window.__t3 = { get grid() { return grid; }, get cur() { return cur; }, act, start, back };
 })();
 </script>
 </body>
