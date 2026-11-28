@@ -172,6 +172,22 @@
     body.touch.ctrl-2 #mini,body.touch.ctrl-3 #mini{left:auto;right:calc(10px + env(safe-area-inset-right));transform:none;bottom:calc(10px + env(safe-area-inset-bottom))}
     body.touch.ctrl-3 #mini canvas{width:100px}
   }
+
+  /* ---------- tidy two-row pickers: walls 3 + 2, speed 2 + 2 ---------- */
+  .gi .af{fill:#fff}
+  .themes,.speeds{display:grid;gap:7px;width:100%;max-width:360px;margin:4px auto 10px}
+  .themes{grid-template-columns:repeat(6,1fr)}
+  .themes button{grid-column:span 2}
+  .themes button:nth-child(n+4){grid-column:span 3}
+  .speeds{grid-template-columns:1fr 1fr}
+  .themes button,.speeds button{padding:9px 4px;white-space:nowrap}
+  @media (orientation:landscape) and (max-height:520px){
+    .themes,.speeds{max-width:520px;margin-bottom:6px}
+    .themes{grid-template-columns:repeat(5,1fr)}
+    .themes button,.themes button:nth-child(n+4){grid-column:auto}
+    .speeds{grid-template-columns:repeat(4,1fr)}
+    .themes button,.speeds button{padding:6px 4px}
+  }
 </style>
 </head>
 <body>
@@ -206,7 +222,7 @@
 <div id="touch">
   <div class="grp"><button data-a="left" aria-label="Влево">◀</button><button data-a="right" aria-label="Вправо">▶</button></div>
   <div class="grp"><button data-a="rot" aria-label="Повернуть">⟳</button><button data-a="drop" aria-label="Бросить вниз">⤓</button></div>
-  <button data-a="fast" class="long" aria-label="Быстрее">Быстрее</button>
+  <button data-a="fast" class="long" aria-label="Быстрее"></button>
 </div>
 
 <div id="start" class="overlay"><div class="card">
@@ -361,8 +377,8 @@ const TRACKS = {
     melW: 'sawtooth', melV: .105, melCut: 2600, send: .3, pad: true, padW: 'sawtooth', padV: .02, padCut: 1400, eighthBass: true,
     kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..x...x...x...x.' },
 };
-const TRACK_LIST = [['auto', 'По стенам', 'своя мелодия у каждого стиля'], ['korob', 'Коробейники', 'классика, народная мелодия'], ['arcade', 'Аркада', 'бодрый 8-бит'], ['chill', 'Чилл', 'спокойный лоу-фай'], ['drive', 'Драйв', 'синтвейв']];
-let trackId = 'auto';
+const TRACK_LIST = [['korob', 'Коробейники', 'классика, народная мелодия'], ['auto', 'По стенам', 'своя мелодия у каждого стиля'], ['arcade', 'Аркада', 'бодрый 8-бит'], ['chill', 'Чилл', 'спокойный лоу-фай'], ['drive', 'Драйв', 'синтвейв']];
+let trackId = 'korob';
 try { const v = localStorage.getItem('tetris3w-track'); if (v === 'auto' || TRACKS[v]) trackId = v; } catch (e) {}
 for (const id in TRACKS) {
   const m = new Map(); let at = 0;
@@ -691,14 +707,14 @@ const ICONS = {
   play: '<path d="M8 5.4v13.2l11-6.6z"/><path class="hl" d="M9.6 8l5 3"/>',
   left: '<path d="M15.5 4.8l-8 7.2 8 7.2z"/><path class="hl" d="M13.8 7.5l-3.6 3.2"/>',
   right: '<path d="M8.5 4.8l8 7.2-8 7.2z"/><path class="hl" d="M10.2 7.5l3.6 3.2"/>',
-  rot: '<path class="nf" d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20.4 3.8v5.6H14.8z"/>',
-  fast: '<path d="M5 4.5h14L12 11z"/><path d="M5 12.5h14L12 19z"/>',
-  drop: '<path class="nf" d="M12 3.5v11"/><path d="M6.2 11.2l5.8 6 5.8-6z"/><path class="nf" d="M5 20.5h14"/>',
+  rot: '<path class="nf" d="M20 12a8 8 0 1 1-2.5-5.8"/><path class="af" d="M20.4 3.8v5.6H14.8z"/>',
+  fast: '<path d="M4.5 8h15L12 17z"/>',
+  drop: '<path class="nf" d="M12 3.5v11"/><path class="af" d="M6.2 11.2l5.8 6 5.8-6z"/><path class="nf" d="M5 20.5h14"/>',
 };
 function ico(n, cls) { return `<svg class="gi${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`; }
 function camBtn() { $('bCam').innerHTML = ico(follow ? 'cam' : 'cube') + `<span class="txt">${follow ? 'Следить' : 'Обзор'}</span>`; }
 function pauseIcon() { $('bPause').innerHTML = ico(paused ? 'play' : 'pause'); }
-document.querySelectorAll('#touch button').forEach(b => { const a = b.dataset.a; b.innerHTML = a === 'fast' ? ico('fast', 'big solid') + '<span>Быстрее</span>' : ico(a, a === 'left' || a === 'right' ? 'big solid' : 'big'); });
+document.querySelectorAll('#touch button').forEach(b => { const a = b.dataset.a; b.innerHTML = ico(a, a === 'left' || a === 'right' || a === 'fast' ? 'big solid' : 'big'); });
 
 // ---------- fall speed ----------
 const SPEEDS = [['Медленно', .55], ['Нормально', 1], ['Быстро', 1.6], ['Турбо', 2.4]];
