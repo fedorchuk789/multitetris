@@ -230,7 +230,7 @@
   <p class="one">Собирай фигуры на всех 3 стенах — и линия исчезнет</p>
   <div class="lbl" style="margin-top:12px">Стены</div>
   <div class="themes">
-    <button data-t="glass">Стекло</button><button data-t="neon">Неон</button><button data-t="lego">LEGO</button><button data-t="wood">Дерево</button><button data-t="space">Космос</button>
+    <button data-t="glass">Стекло</button><button data-t="neon">Неон</button><button data-t="lego">Конструктор</button><button data-t="wood">Дерево</button><button data-t="space">Космос</button>
   </div>
   <div class="lbl">Скорость</div>
   <div class="speeds"></div>
@@ -261,7 +261,7 @@
   </div>
   <div class="lbl" style="margin-top:14px">Стены</div>
   <div class="themes">
-    <button data-t="glass">Стекло</button><button data-t="neon">Неон</button><button data-t="lego">LEGO</button><button data-t="wood">Дерево</button><button data-t="space">Космос</button>
+    <button data-t="glass">Стекло</button><button data-t="neon">Неон</button><button data-t="lego">Конструктор</button><button data-t="wood">Дерево</button><button data-t="space">Космос</button>
   </div>
   <div class="lbl">Скорость</div>
   <div class="speeds"></div>
@@ -754,7 +754,7 @@ function canvasTex(w, h, draw, rx, ry) {
 const P = {
   grid: (fill, line) => (g, w, h) => { g.fillStyle = fill; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); },
   clear: (fill, line) => (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = fill; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); },
-  plate: col => (g, w, h) => { // LEGO baseplate cell with one stud
+  plate: col => (g, w, h) => { // Конструктор baseplate cell with one stud
     g.fillStyle = col; g.fillRect(0, 0, w, h);
     g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.arc(w / 2 + 4, h / 2 + 5, w * .3, 0, 7); g.fill();
     g.fillStyle = col; g.beginPath(); g.arc(w / 2, h / 2, w * .3, 0, 7); g.fill();
@@ -813,7 +813,7 @@ const THEMES = {
     block: () => std({ map: canvasTex(64, 64, P.neonBlock), roughness: .35, metalness: .1 }),
   },
   lego: {
-    name: 'LEGO', bg: 0x8fcaf5, fog: [35, 80], edge: 0xffd23f, hemi: [0xffffff, 0x8899aa, .85], sun: .8, pt: [0xffffff, .35], ring: 0xff3b30, studs: true,
+    name: 'Конструктор', bg: 0x8fcaf5, fog: [35, 80], edge: 0xffd23f, hemi: [0xffffff, 0x8899aa, .85], sun: .8, pt: [0xffffff, .35], ring: 0xff3b30, studs: true,
     walls: () => ['#4fa14a', '#a3a8ad', '#3f7fd0'].map(c => std({ map: canvasTex(64, 64, P.plate(c), WW, H), roughness: .45 })),
     floor: () => std({ map: canvasTex(64, 64, P.plate('#e3cb92'), WW, WW), roughness: .5 }),
     block: () => std({ map: canvasTex(64, 64, P.legoBlock), roughness: .22, metalness: 0 }),
@@ -878,7 +878,7 @@ const edgeMat = new THREE.LineBasicMaterial({ color: 0x7cf4ff });
 const MAXB = N * (H + 4) + 8;
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const blocks = new THREE.InstancedMesh(boxGeo, new THREE.MeshBasicMaterial(), MAXB);
-// LEGO stud on the local +z face (the face looking into the room)
+// Конструктор stud on the local +z face (the face looking into the room)
 const studGeo = new THREE.CylinderGeometry(.3, .3, .42, 20); studGeo.rotateX(Math.PI / 2); studGeo.translate(0, 0, .5 + .21);
 const studs = new THREE.InstancedMesh(studGeo, new THREE.MeshBasicMaterial(), MAXB);
 for (let i = 0; i < MAXB; i++) studs.setColorAt(i, new THREE.Color(1, 1, 1));
